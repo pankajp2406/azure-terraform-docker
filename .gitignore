@@ -1,0 +1,39 @@
+# ── Terraform ────────────────────────────────────────────────
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+crash.*.log
+
+# Sensitive variable files — NEVER commit
+terraform.tfvars
+*.auto.tfvars
+
+# ── SSH Keys ─────────────────────────────────────────────────
+ssh-keys/id_rsa
+ssh-keys/id_rsa.pub
+ssh-keys/*.pem
+ssh-keys/*.key
+*.pem
+*.key
+
+# ── SSL Certs (generated locally) ────────────────────────────
+docker-setup/nginx/ssl/cert.pem
+docker-setup/nginx/ssl/key.pem
+
+# ── Claude Code ──────────────────────────────────────────────
+.claude/
+
+# ── OS / Editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

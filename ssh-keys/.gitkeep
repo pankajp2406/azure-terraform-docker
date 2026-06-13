@@ -1,0 +1,9 @@
+# Place your SSH key pair here before running terraform apply
+#
+#   ssh-keygen -t rsa -b 4096 -f ssh-keys/id_rsa -N ""
+#
+# Files expected:
+#   ssh-keys/id_rsa      (private key — NEVER commit this)
+#   ssh-keys/id_rsa.pub  (public key  — deployed to the VM)
+#
+# Both files are gitignored automatically via .gitignore

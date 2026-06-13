@@ -1,0 +1,21 @@
+# Copy this file to terraform.tfvars and fill in your values
+# terraform.tfvars is gitignored — never commit it
+
+location      = "East US"   # "East US" → location segment becomes "eastus"
+customer_name = "acme"      # e.g. acme → acme-eastus-rg, acme-eastus-vm, ...
+environment   = "production"
+
+# VM
+vm_size                = "Standard_B2s"
+admin_username         = "azureuser"
+ssh_public_key_path    = "./ssh-keys/id_rsa.pub"
+ssh_private_key_path   = "./ssh-keys/id_rsa"
+backup_login_object_id = "00000000-0000-0000-0000-000000000000"  # Azure AD Object ID
+os_disk_size_gb        = 64
+
+# MongoDB
+mongodb_database_name = "appdb"
+mongodb_throughput    = 400
+
+# Static Web App
+static_web_app_sku = "Free"

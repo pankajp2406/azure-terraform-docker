@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────────────────────────
+# Logrotate config for all 3 app nginx logs
+# Runs daily, keeps 14 days, compresses rotated files
+# ─────────────────────────────────────────────────────────────
+
+/var/log/apps/app1/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    dateext
+    dateformat -%Y%m%d
+    postrotate
+        # Signal nginx in app1 to reopen log files after rotation
+        # In Docker, use docker kill --signal=USR1 app1 from the host
+        # or configure log rotation via nginx's own reopen mechanism
+        echo "[logrotate] app1 logs rotated at $(date)" >> /var/log/apps/app1/logrotate.log
+    endscript
+}
+
+/var/log/apps/app2/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    dateext
+    dateformat -%Y%m%d
+    postrotate
+        echo "[logrotate] app2 logs rotated at $(date)" >> /var/log/apps/app2/logrotate.log
+    endscript
+}
+
+/var/log/apps/app3/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    dateext
+    dateformat -%Y%m%d
+    postrotate
+        echo "[logrotate] app3 logs rotated at $(date)" >> /var/log/apps/app3/logrotate.log
+    endscript
+}
+
+/var/log/apps/nginx/*.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    dateext
+    dateformat -%Y%m%d
+    postrotate
+        echo "[logrotate] nginx-proxy logs rotated at $(date)" >> /var/log/apps/nginx/logrotate.log
+    endscript
+}

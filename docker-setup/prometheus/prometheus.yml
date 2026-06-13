@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+# Prometheus configuration
+# Scrapes:
+#   1. Fluent Bit internal metrics  → :2020/api/v1/metrics/prometheus
+#   2. Fluent Bit log-derived metrics (prometheus_exporter output) → :2021/metrics
+#   3. Prometheus self-metrics      → :9090/metrics
+# ─────────────────────────────────────────────────────────────
+
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+  scrape_timeout:      10s
+  external_labels:
+    cluster: 'docker-compose'
+    environment: 'production'
+
+# Alert rules (add files here when needed)
+rule_files:
+  # - "alerts/*.yml"
+
+scrape_configs:
+
+  # ── Prometheus self-monitoring ──────────────────────────────
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: prometheus
+
+  # ── Fluent Bit internal metrics ─────────────────────────────
+  # Exposes plugin I/O counts, buffer usage, uptime, etc.
+  - job_name: 'fluent-bit-internal'
+    metrics_path: /api/v1/metrics/prometheus
+    static_configs:
+      - targets: ['fluent-bit:2020']
+        labels:
+          service: fluent-bit
+          metric_type: internal
+
+  # ── Fluent Bit log-derived metrics (prometheus_exporter) ─────
+  # Exposes nginx_requests_total counter (per service & status)
+  # written by the log_to_metrics filter in fluent-bit.conf
+  - job_name: 'fluent-bit-log-metrics'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['fluent-bit:2021']
+        labels:
+          service: fluent-bit
+          metric_type: log_derived
